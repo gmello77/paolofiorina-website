@@ -1,0 +1,14 @@
+---
+layout: page
+title: Contact
+description: How to contact Paolo Fiorina.
+permalink: /contact/
+---
+{%- assign p = site.data.profile -%}
+<p>
+  <strong>{{ p.name }}, {{ p.credentials }}</strong><br>
+  {{ p.role }}{% if p.affiliation != "" %}<br>{{ p.affiliation }}{% endif %}
+</p>
+{% if p.email != "" %}<p>Email: <a href="mailto:{{ p.email }}">{{ p.email }}</a></p>{% endif %}
+{% if p.orcid != "" %}<p>ORCID: <a href="https://orcid.org/{{ p.orcid }}">{{ p.orcid }}</a></p>{% endif %}
+<p>For clinical matters, please contact your own physician or your local emergency service. This website does not provide medical advice.</p>

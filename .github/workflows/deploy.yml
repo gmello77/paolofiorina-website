@@ -1,0 +1,52 @@
+name: Deploy Jekyll to FTP
+
+on:
+  # Pubblicazione a ogni push sul branch production, o manuale
+  push:
+    branches:
+      - production
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository (branch production)
+        uses: actions/checkout@v4
+        with:
+          ref: production
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Build Jekyll site
+        env:
+          JEKYLL_ENV: production
+          TZ: Europe/Rome
+        run: bundle exec jekyll build
+
+      - name: Check build (link, JSON-LD, file riservati)
+        run: python3 _tools/controlla.py
+
+      - name: Upload to FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./_site/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'www.paolofiorina.com/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/*.tmp
+            **/*.log
+            **/Thumbs.db

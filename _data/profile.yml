@@ -1,0 +1,8 @@
+# Dati del profilo. I campi vuoti non vengono mostrati.
+name: Paolo Fiorina
+credentials: "MD, PhD"
+role: "Chief of Internal Medicine"
+affiliation: ""        # es. nome dell'ospedale e reparto (da confermare)
+email: ""
+orcid: ""              # es. 0000-0000-0000-0000
+pubmed_author_query: "Fiorina P[Author]"

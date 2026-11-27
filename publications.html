@@ -1,0 +1,33 @@
+---
+layout: page
+title: Publications
+description: "Complete list of scientific publications of Paolo Fiorina: original articles, proceedings of meetings and clinical communications."
+permalink: /publications/
+---
+{%- assign pubs = site.data.publications -%}
+{%- assign sections = pubs | group_by: "section" -%}
+{%- assign p = site.data.profile -%}
+<p class="jump">
+  {% for s in sections %}<a href="#{{ s.name | slugify }}">{{ s.name }}</a> ({{ s.items | size }}){% unless forloop.last %} &middot; {% endunless %}{% endfor %}
+  {% if p.pubmed_author_query != "" %}&middot; <a href="https://pubmed.ncbi.nlm.nih.gov/?term={{ p.pubmed_author_query | uri_escape }}">PubMed</a>{% endif %}
+  {% if p.orcid != "" %}&middot; <a href="https://orcid.org/{{ p.orcid }}">ORCID</a>{% endif %}
+</p>
+
+{% for s in sections %}
+<h2 id="{{ s.name | slugify }}">{{ s.name }}</h2>
+{%- assign years = s.items | group_by: "year" | sort: "name" | reverse -%}
+{% for y in years %}
+<h3>{{ y.name }}</h3>
+<ul class="pubs">
+  {% for it in y.items %}
+  <li>
+    {% if it.raw %}{{ it.raw }}{% else %}
+    {{ it.authors }}. <span class="t">{{ it.title }}</span> <span class="j">{{ it.journal }}</span>. {{ it.year }}{% if it.citation != "" %};{{ it.citation }}{% endif %}.
+    {% endif %}
+    {%- if it.doi and it.doi != "" %}<span class="links"><a href="https://doi.org/{{ it.doi }}">DOI</a></span>{% endif %}
+    {%- if it.pmid and it.pmid != "" %}<span class="links"><a href="https://pubmed.ncbi.nlm.nih.gov/{{ it.pmid }}/">PubMed</a></span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}
+{% endfor %}

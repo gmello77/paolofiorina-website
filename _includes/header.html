@@ -1,0 +1,19 @@
+{%- comment -%}Il menu resta sempre in inglese; solo il contenuto di alcune pagine e' in italiano.{%- endcomment -%}
+{%- assign t = site.data.i18n.en -%}
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}<span class="cred">{{ site.data.profile.credentials }}</span></a>
+    <nav aria-label="Main">
+      <ul>
+        {%- assign items = "/about/|nav_about,/research/|nav_research,/publications/|nav_publications,/media/|nav_media,/contact/|nav_contact" | split: "," -%}
+        {%- for item in items -%}
+          {%- assign parts = item | split: "|" -%}
+          {%- assign href = parts[0] -%}
+          {%- assign key = parts[1] -%}
+          {%- assign label = t[key] -%}
+          <li><a href="{{ href | relative_url }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ label }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,46 @@
+# Ogni blocco e' dentro <IfModule>: se il modulo manca non si genera un errore 500.
+# Se il server risponde 500 dopo un deploy, eliminare questo file via FTP.
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/xml application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType application/xml "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Redirect dai vecchi URL WordPress (HTTP, www) verso HTTPS e i nuovi percorsi.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteRule ^general-information/?$ https://www.paolofiorina.com/about/ [R=301,L]
+  RewriteRule ^bibliography/?$ https://www.paolofiorina.com/publications/ [R=301,L]
+  RewriteRule ^research-teaching-and-clinical-contributions/?$ https://www.paolofiorina.com/research/ [R=301,L]
+  RewriteRule ^media$ https://www.paolofiorina.com/media/ [R=301,L]
+  RewriteRule ^(home|curriculum-vitae|myresearch|link)/?$ https://www.paolofiorina.com/ [R=301,L]
+
+  # Dominio senza www e HTTP verso https://www
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteRule ^(.*)$ https://www.paolofiorina.com/$1 [R=301,L]
+</IfModule>
+
+ErrorDocument 404 /404.html

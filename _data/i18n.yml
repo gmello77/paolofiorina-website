@@ -1,0 +1,18 @@
+en:
+  skip: Skip to content
+  nav_home: Home
+  nav_about: About
+  nav_research: Research
+  nav_publications: Publications
+  nav_media: Media
+  nav_contact: Contact
+  footer_note: Content last revised
+it:
+  skip: Vai al contenuto
+  nav_home: Home
+  nav_about: Profilo
+  nav_research: Ricerca
+  nav_publications: Pubblicazioni
+  nav_media: Media
+  nav_contact: Contatti
+  footer_note: Contenuti aggiornati

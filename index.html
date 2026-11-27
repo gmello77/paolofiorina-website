@@ -1,0 +1,23 @@
+---
+layout: default
+title: Paolo Fiorina, MD, PhD
+description: Paolo Fiorina, physician and medical researcher in internal medicine, transplantation and diabetes. Curriculum vitae, research and publications.
+permalink: /
+---
+{%- assign p = site.data.profile -%}
+{%- assign photo = site.static_files | where: "path", "/assets/images/paolo-fiorina.jpg" | first -%}
+<section class="hero{% if photo %} has-photo{% endif %}">
+  <div>
+    <h1>{{ p.name }}</h1>
+    <p class="meta">{{ p.credentials }} &middot; {{ p.role }}{% if p.affiliation != "" %} &middot; {{ p.affiliation }}{% endif %}</p>
+    <p>Physician and medical researcher in internal medicine. His research has focused on transplantation, diabetes and its complications, and on the immunobiology of stem cells in the induction of tolerance.</p>
+  </div>
+  {% if photo %}<img src="{{ photo.path | relative_url }}" alt="Portrait of {{ p.name }}" width="400" height="533">{% endif %}
+</section>
+
+<ul class="cards">
+  <li><a href="{{ '/about/' | relative_url }}"><strong>About</strong><span>Education, appointments, memberships and awards.</span></a></li>
+  <li><a href="{{ '/research/' | relative_url }}"><strong>Research</strong><span>Research, teaching and clinical contributions.</span></a></li>
+  <li><a href="{{ '/publications/' | relative_url }}"><strong>Publications</strong><span>{{ site.data.publications | size }} items, from 1996 onwards.</span></a></li>
+  <li><a href="{{ '/media/' | relative_url }}"><strong>Media</strong><span>Press and television appearances (in Italian).</span></a></li>
+</ul>
