@@ -14,10 +14,6 @@ permalink: /media/
 
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/5jNL-6dCw-c" title="Antenna 2" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 
-### Uno Mattina
-
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/o3srFWJhcws" title="Uno Mattina" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-
 ### SuperQuark
 
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/cxneXZwWhFE" title="SuperQuark" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
